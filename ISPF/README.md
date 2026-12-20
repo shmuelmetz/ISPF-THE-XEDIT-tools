@@ -99,8 +99,9 @@ would replace any ZSTART the user already has.
 2. In ISPF, run `TSO INITTAB` to define screens.
 3. Start ISPF with `ISPF INITSTK`, by hand or from whatever starts ISPF
    at LOGON. LOGINIT in
-   [TSO-tools](https://github.com/shmuelmetz/TSO-tools) does it when the
-   table exists, but it is not required.
+   [TSO-tools](https://github.com/shmuelmetz/TSO-tools), run from the
+   COMMAND field of the TSO/E logon panel, does it when the table
+   exists, but it is not required.
 
 LSSCREEN activates the user-level libraries SYSUEXEC and SYSUPROC if
 those ddnames are allocated, and does without them if not.
