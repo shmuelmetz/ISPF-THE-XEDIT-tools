@@ -18,6 +18,11 @@ or VB 255 for execs) as a member named without the extension. REXX
 lines stay within column 72, so FB 80 libraries with sequence numbers
 are safe.
 
+Planned: a dialog to maintain a library of JCL prototypes with
+variables and a library of invocations with their variable values
+(kept with table services), submitting an invocation through file
+tailoring.
+
 ## Dialog templates (`DialogTemplates/`)
 
 Replace the prefix `XYZ` throughout.
