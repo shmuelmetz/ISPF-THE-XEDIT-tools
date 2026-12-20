@@ -9,7 +9,7 @@
 #             .odt, pfx.slides.pdf and .odp (not committed; go in the release)
 #   release   zip the macros, the setup files, the documentation, README.md
 #             and the license into
-#             out/PrefixMacros-<version>.zip, for a GitHub release
+#             out/StructuredInput-<version>.zip, for a GitHub release
 #   export    copy the published files into the web site's sample-code
 #             section: $(PERSONAL_WEB)/source and $(PERSONAL_WEB)/Documentation
 #             (set PERSONAL_WEB to the web site's local root)
@@ -18,7 +18,7 @@
 # Requirements: ooRexx (rexx), and for docs XeLaTeX, pandoc 3.x and
 # LibreOffice (soffice); zip for release.
 #
-# Run from this directory (tools/PrefixMacros).
+# Run from this directory (PrefixMacros/StructuredInput).
 
 REXX      ?= rexx
 SOFFICE   ?= soffice
@@ -115,15 +115,15 @@ $(DOC_DIR)/pfx.slides.odp: $(DOC_DIR)/pfx.slides.tex $(DOC_DIR)/pfx-slides.lua \
 # Packaging and publishing
 # ---------------------------------------------------------------------------
 
-# Release tags are PrefixMacros-<version> (the tools repository holds
-# other tools too); only the PrefixMacros tags are considered, and the
-# zip is named PrefixMacros-<version>.zip.
-VERSION := $(patsubst PrefixMacros-%,%,$(shell git describe --tags --match 'PrefixMacros-*' --always 2>/dev/null))
+# Release tags are StructuredInput-<version> (the repository holds
+# other tools too); only the StructuredInput tags are considered, and the
+# zip is named StructuredInput-<version>.zip.
+VERSION := $(patsubst StructuredInput-%,%,$(shell git describe --tags --match 'StructuredInput-*' --always 2>/dev/null))
 
 release: check docs
-	$(RM) out/PrefixMacros-$(VERSION).zip
-	zip -j -q out/PrefixMacros-$(VERSION).zip $(BUILD) $(SETUP) $(DOCS) pfx-credits.txt README.md ../LICENSE
-	@echo "wrote out/PrefixMacros-$(VERSION).zip; attach it to the GitHub release PrefixMacros-$(VERSION)"
+	$(RM) out/StructuredInput-$(VERSION).zip
+	zip -j -q out/StructuredInput-$(VERSION).zip $(BUILD) $(SETUP) $(DOCS) pfx-credits.txt README.md ../../LICENSE
+	@echo "wrote out/StructuredInput-$(VERSION).zip; attach it to the GitHub release StructuredInput-$(VERSION)"
 
 export: check
 	@[ -n "$(PERSONAL_WEB)" ] || { echo "set PERSONAL_WEB to the web site's local root"; exit 1; }

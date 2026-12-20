@@ -1,4 +1,4 @@
-# PrefixMacros
+# StructuredInput
 
 Prefix macros for THE and for XEDIT under CMS that insert prettyprinted
 control structures, with automatic adjustment of indentation level and

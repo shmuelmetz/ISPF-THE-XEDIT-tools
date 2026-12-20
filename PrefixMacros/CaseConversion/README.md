@@ -1,7 +1,8 @@
-# CaseMacros
+# CaseConversion
 
-Editor commands that change the case of identifiers, and separate
-commands that change their format, for THE, XEDIT and ISPF EDIT. Written by Claude (Opus 5.5), 6 Dec 2026, for
+Editor commands that change case, in ordinary text and in
+identifiers, and separate commands that change the format of
+identifiers, for THE, XEDIT and ISPF EDIT. Written by Claude (Opus 5.5), 6 Dec 2026, for
 Seymour J. Metz (Shmuel). `CML`, `SNK`, `SNT` and `TTL` change case only:
 no character is added, removed or moved.
 
@@ -12,7 +13,7 @@ no character is added, removed or moved.
 | `SNT` | sentence case: first word of a sentence capitalized | `My_var_name` | `My_var` | `Myvarname` |
 | `TTL` | title case (MLA): every word capitalized, except small words inside a title | `My_Var_Name` | `My_Var` | `MyVarName` |
 
-They are not part of PrefixMacros (structured input) and follow the
+They are not part of StructuredInput and follow the
 conventions of each host editor.
 
 ## Rules
@@ -83,7 +84,7 @@ The same Rexx file serves both editors; `make build` copies
 `src/<name>.rex` to `build/the/<name>.the` and
 `build/xedit/<NAME>.XEDIT`, and `make check` fails if they differ.
 `make release` zips the THE, XEDIT and ISPF macros with this README
-into `out/CaseMacros-<version>.zip`.
+into `out/CaseConversion-<version>.zip`.
 `CML`, `SNK`, `SNT` and `TTL` are front ends; the work is in `CASECNV`.
 
 ## ISPF EDIT (`ispf/`)

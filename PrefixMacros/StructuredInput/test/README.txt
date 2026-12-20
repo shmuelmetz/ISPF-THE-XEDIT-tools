@@ -1,4 +1,4 @@
-PrefixMacros regression-test inputs
+StructuredInput regression-test inputs
 
 Sample source files for exercising the prefix macros, one per language:
 HLASM (test.asm), REXX (test.exec, test-end.exec), ooRexx (test.orx),

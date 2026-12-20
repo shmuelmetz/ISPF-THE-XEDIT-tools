@@ -1,6 +1,6 @@
 # Bibliography for the prefix macros
 # Seymour J. Metz (H: Shmuel)
-# Location: tools repository, PrefixMacros\
+# Location: ISPF-THE-XEDIT-tools repository, PrefixMacros\StructuredInput\
 # Last updated: 2026-11-17
 # Compiled with AI assistance from Claude Opus 5.5 (Anthropic)
 #

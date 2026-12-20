@@ -34,7 +34,7 @@ look-back, the indentation rules and the built-in commands stay in
 the per-language source (`src\pfx<lang>.src`; both GML definitions
 share `src\pfxgml.src`). The generated HLASM macro gave the same
 files as the hand-written one in 34 CRXTHE cases. Paths are now
-relative to `tools\PrefixMacros`.
+relative to `PrefixMacros\StructuredInput`.
 
 **Phase B** (the rest of this document) is still to do: a shared engine
 plus one definition file per language, so that adding a language means
