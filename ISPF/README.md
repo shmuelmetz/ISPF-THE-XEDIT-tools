@@ -43,14 +43,14 @@ first two digits (XYZ001 is in member XYZ00).
 
 | Member | Type | Purpose |
 |--------|------|---------|
-| LGNSCRN | REXX | Sets up one ISPF logical screen and selects its initial option |
-| LGNTAB | REXX | ISPF dialog that maintains the logical-screen table |
-| LGNTAB0, LGNTAB1, LGNTABH | panels | Table list, row, help |
-| LGNM00 | messages | LGNM000-LGNM008 |
+| LSSCREEN | REXX | Sets up one ISPF logical screen and selects its initial option |
+| INITTAB | REXX | ISPF dialog that maintains the logical-screen table |
+| INITTAB0, INITTAB1, INITTABH | panels | Table list, row, help |
+| INITM00 | messages | INITM000-INITM008 |
 
-### LGNTAB and LGNSCRN
+### INITTAB and LSSCREEN
 
-Table `LGNSCRT`, in the user's profile library (TBOPEN ...
+Table `LSTABLE`, in the user's profile library (TBOPEN ...
 LIBRARY(ISPPROF)), keyed on the screen name. Each row has:
 
 - screen name (2-8 characters, not NEXT, PREV or LIST): given to
@@ -62,59 +62,59 @@ LIBRARY(ISPPROF)), keyed on the screen name. Each row has:
 - description;
 - per-screen libraries: ALTLIB EXEC and CLIST, LIBDEF ISPPLIB,
   ISPMLIB, ISPSLIB, ISPTLIB, ISPLLIB. Each list must be all fixed
-  (one LRECL) or all variable; LGNTAB rejects mixed lists. Only the
+  (one LRECL) or all variable; INITTAB rejects mixed lists. Only the
   top application-level ALTLIB request is searched, so a list cannot
   be split over two requests of the same type; a VB exec library and
   an FB one can go one in the EXEC list and one in the CLIST list
   (REXX execs in a CLIST library need the REXX comment on line 1).
 
-On END, LGNTAB saves the table and stores an initial command stack in
-the ISR profile, as variable `LGNSTK`:
+On END, INITTAB saves the table and stores an initial command stack in
+the ISR profile, as variable `INITSTK`:
 
 ```
-ISPF;TSO %LGNSCRN *;START 'CMD(%LGNSCRN EDT) NEWAPPL(ISR)';START ...;SWAP EDT
+ISPF;TSO %LSSCREEN *;START 'CMD(%LSSCREEN EDT) NEWAPPL(ISR)';START ...;SWAP EDT
 ```
 
 (`;` is the user's command delimiter, ZDEL.) Start ISPF with
-`ISPF LGNSTK`; ISPF processes the stack as if
-typed on the primary option menu. `LGNSCRN *` activates the
+`ISPF INITSTK`; ISPF processes the stack as if
+typed on the primary option menu. `LSSCREEN *` activates the
 user-level ALTLIBs in the first screen. Each START creates a logical
-screen running `LGNSCRN name`, which reads the row, issues the
+screen running `LSSCREEN name`, which reads the row, issues the
 screen's ALTLIB and LIBDEF requests (needed per screen: ALTLIB search
 orders are per application and per logical screen, and an ALTLIB
 issued in line mode before ISPF is not in effect inside it), selects
 the initial option with SCRNAME, and removes the libraries when the
 option ends, which also ends the screen.
 
-The table lives in ISPPROF, so `LGNTAB` and `LGNSCRN` work wherever
+The table lives in ISPPROF, so `INITTAB` and `LSSCREEN` work wherever
 the profile does; the stack variable could instead be ZSTART, the
-default (SET STACKVAR ZSTART and LGNTAB STACKVAR(ZSTART)), but that
+default (SET STACKVAR ZSTART and INITTAB STACKVAR(ZSTART)), but that
 would replace any ZSTART the user already has.
 
 ### Installing
 
-1. Upload `LGNSCRN` and `LGNTAB` to an exec library, `LGNTAB0`,
-   `LGNTAB1` and `LGNTABH` to a panel library, and `LGNM00` to a
+1. Upload `LSSCREEN` and `INITTAB` to an exec library, `INITTAB0`,
+   `INITTAB1` and `INITTABH` to a panel library, and `INITM00` to a
    message library.
-2. In ISPF, run `TSO LGNTAB` to define screens.
-3. Start ISPF with `ISPF LGNSTK`, by hand or from whatever starts ISPF
-   at LOGON. LGNSTART in
+2. In ISPF, run `TSO INITTAB` to define screens.
+3. Start ISPF with `ISPF INITSTK`, by hand or from whatever starts ISPF
+   at LOGON. LOGINIT in
    [TSO-tools](https://github.com/shmuelmetz/TSO-tools) does it when the
    table exists, but it is not required.
 
-LGNSCRN activates the user-level libraries SYSUEXEC and SYSUPROC if
+LSSCREEN activates the user-level libraries SYSUEXEC and SYSUPROC if
 those ddnames are allocated, and does without them if not.
 
 ## To verify on a z/OS system
 
-- The command stack: that `TSO %LGNSCRN *` as its first element lets
+- The command stack: that `TSO %LSSCREEN *` as its first element lets
   the remaining elements run, and that START with a quoted CMD(...)
   dialog is accepted there.
 - Whether a long stack (many screens) is cut short; how many logical
   screens the user's settings allow.
 - Whether ISPF substitutes SETMSG message variables when SETMSG is
-  issued (LGNSCRN issues LGNM008 from a subroutine).
-- `)FIELD ... LEN(LGFLEN)` on LGNTAB1.
+  issued (LSSCREEN issues INITM008 from a subroutine).
+- `)FIELD ... LEN(INFLEN)` on INITTAB1.
 
 ## Related
 

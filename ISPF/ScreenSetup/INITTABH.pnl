@@ -1,5 +1,5 @@
 )ATTR DEFAULT(%+_)
-/* LGNTABH: help for LGNTAB (panels LGNTAB0 and LGNTAB1).            */
+/* INITTABH: help for INITTAB (panels INITTAB0 and INITTAB1).        */
 )BODY EXPAND(//)
 %TUTORIAL /-/ Logical Screens Started with ISPF /-/ TUTORIAL
 %Command ===>_ZCMD
@@ -16,10 +16,10 @@
 +                 Each list must be all fixed (one LRECL) or all variable.
 +
 + On%End+the table is saved, and the initial command stack is stored in
-+ the ISPF profile.  LGNSTART starts ISPF with it at the next LOGON; or
-+ start ISPF yourself with%ISPF LGNSTK+.  The first screen is the
++ the ISPF profile.  LOGINIT starts ISPF with it at the next LOGON; or
++ start ISPF yourself with%ISPF INITSTK+.  The first screen is the
 + ordinary primary option menu; ISPF ends up on the first table screen.
 )PROC
-  &ZCONT = LGNTABH
-  &ZUP = LGNTABH
+  &ZCONT = INITTABH
+  &ZUP = INITTABH
 )END

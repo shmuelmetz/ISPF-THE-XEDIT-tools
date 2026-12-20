@@ -1,22 +1,22 @@
 /* REXX */
 /*********************************************************************/
-/* LGNSCRN: set up one ISPF logical screen (TSO/E REXX).             */
+/* LSSCREEN: set up one ISPF logical screen (TSO/E REXX).            */
 /*                                                                   */
-/*   LGNSCRN name   set up the screen named in table LGNSCRT, then   */
+/*   LSSCREEN name   set up the screen named in table LSTABLE, then  */
 /*                  select its initial option; when that ends, the   */
 /*                  screen's libraries are removed again.            */
-/*   LGNSCRN *      user-level ALTLIB only, then return: for the     */
+/*   LSSCREEN *      user-level ALTLIB only, then return: for the    */
 /*                  first logical screen, which ISPF itself starts.  */
 /*                                                                   */
-/* The command stack that LGNTAB builds runs LGNSCRN in each screen: */
-/*   ISPF;TSO %LGNSCRN *;START 'CMD(%LGNSCRN name) NEWAPPL(ISR)';... */
+/* The command stack built by INITTAB runs LSSCREEN in each screen:  */
+/* ISPF;TSO %LSSCREEN *;START 'CMD(%LSSCREEN name) NEWAPPL(ISR)';... */
 /*                                                                   */
 /* Why each screen: ALTLIB search orders are kept per application    */
 /* and per logical screen under ISPF, and an ALTLIB issued in line   */
 /* mode before ISPF starts is not in effect inside ISPF.  LIBDEF is  */
 /* likewise per application.                                         */
 /*                                                                   */
-/* Table LGNSCRT (in ISPPROF), one row per screen:                   */
+/* Table LSTABLE (in ISPPROF), one row per screen:                   */
 /*   LSNAME  screen name (key)       LSSEQ   order of starting       */
 /*   LSOPT   initial option          LSAPPL  NEWAPPL ID, optional    */
 /*   LSDESC  description                                             */
@@ -37,20 +37,20 @@ if bpxwdyn('info fi(SYSUPROC) msg(s99m.)') = 0 then
 if scr = '*' | scr = '' then exit 0
 
 /* The screen's row */
-lgtab = 'LGNSCRT'
-'TBOPEN' lgtab 'NOWRITE LIBRARY(ISPPROF)'
+intab = 'LSTABLE'
+'TBOPEN' intab 'NOWRITE LIBRARY(ISPPROF)'
 if rc <> 0 then do
-   lgsvc = 'TBOPEN'
-   lgrc = rc
-   'SETMSG MSG(LGNM006)'
+   insvc = 'TBOPEN'
+   inrc = rc
+   'SETMSG MSG(INITM006)'
    exit 8
 end
 lsname = scr
-'TBGET' lgtab
+'TBGET' intab
 getrc = rc
-'TBEND' lgtab
+'TBEND' intab
 if getrc <> 0 then do
-   'SETMSG MSG(LGNM007)'
+   'SETMSG MSG(INITM007)'
    exit 8
 end
 
@@ -116,29 +116,29 @@ return (rc = 0)
 /*-------------------------------------------------------------------*/
 /* usable: the data sets of list that exist and have the record      */
 /* format of the first such one, quoted for ALTLIB and LIBDEF.       */
-/* Fixed and variable libraries cannot share one ddname; LGNTAB      */
-/* rejects mixed lists, and LGNM008 reports any found here.          */
+/* Fixed and variable libraries cannot share one ddname; INITTAB     */
+/* rejects mixed lists, and INITM008 reports any found here.         */
 /*-------------------------------------------------------------------*/
 usable: procedure
-parse arg lgfld, list
+parse arg infld, list
 list = space(translate(list, '  ', "',"))
 use = ''
-lgrecf1 = ''
+inrecf1 = ''
 do ix = 1 to words(list)
-   lgdsn = word(list, ix)
-   if sysdsn("'"lgdsn"'") <> 'OK' then iterate
-   if listdsi("'"lgdsn"'") > 4 then iterate
-   lgrecfm = sysrecfm
+   indsn = word(list, ix)
+   if sysdsn("'"indsn"'") <> 'OK' then iterate
+   if listdsi("'"indsn"'") > 4 then iterate
+   inrecfm = sysrecfm
    cls = left(sysrecfm, 1)
    if cls = 'F' then cls = 'F'syslrecl
-   if lgrecf1 = '' then do
-      lgrecf1 = lgrecfm
+   if inrecf1 = '' then do
+      inrecf1 = inrecfm
       cls1 = cls
    end
    if cls \== cls1 then do
-      address ispexec 'SETMSG MSG(LGNM008)'
+      address ispexec 'SETMSG MSG(INITM008)'
       iterate
    end
-   use = use "'"lgdsn"'"
+   use = use "'"indsn"'"
 end
 return strip(use)

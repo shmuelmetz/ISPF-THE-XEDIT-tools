@@ -1,5 +1,5 @@
 )ATTR DEFAULT(%+_)
-/* LGNTAB0: list of logical screens (table LGNSCRT), for LGNTAB.     */
+/* INITTAB0: list of logical screens (table LSTABLE), for INITTAB.   */
   # TYPE(OUTPUT) INTENS(LOW) CAPS(OFF) JUST(LEFT)
   @ TYPE(INPUT) INTENS(HIGH) CAPS(ON) JUST(LEFT) PAD(' ')
 )BODY EXPAND(//)
@@ -14,7 +14,7 @@
 @Z#Z  #LSNAME  #LSOPT                   #LSDESC                              +
 )INIT
   .ZVARS = '(LSSEL LSSEQ)'
-  .HELP = LGNTABH
+  .HELP = INITTABH
   IF (&AMT = &Z)
     &AMT = PAGE
 )PROC

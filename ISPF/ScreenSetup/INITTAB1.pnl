@@ -1,11 +1,11 @@
 )ATTR DEFAULT(%+_)
-/* LGNTAB1: one logical screen (a row of table LGNSCRT), for LGNTAB. */
+/* INITTAB1: one logical screen (a row of table LSTABLE), for INITTAB. */
 /* The library fields are scrollable ()FIELD section): LEFT/RIGHT    */
 /* scroll them, and ZEXPAND (assign it to a PF key) edits the whole  */
-/* list in a pop-up window.  LGFLEN is set by LGNTAB.                */
+/* list in a pop-up window.  INFLEN is set by INITTAB.               */
   ! TYPE(INPUT) INTENS(HIGH) CAPS(OFF) JUST(LEFT) PAD(' ')
 )BODY EXPAND(//)
-%/-/ Logical Screen: &LGMODE /-/
+%/-/ Logical Screen: &INMODE /-/
 %Command ===>_ZCMD                                                            +
 +
 + Screen name    ===>_LSNAME  +  2-8 characters; SWAP name uses it
@@ -30,8 +30,8 @@
 + Press%Enter+to save,%End+to cancel.
 )INIT
   .ZVARS = '(LSSEQ LSAPPL)'
-  .HELP = LGNTABH
-  IF (&LGMODE = EDIT)
+  .HELP = INITTABH
+  IF (&INMODE = EDIT)
     .ATTR(LSNAME) = 'TYPE(OUTPUT) INTENS(HIGH)'
     .CURSOR = LSOPT
 )PROC
@@ -39,11 +39,11 @@
   VER (&LSSEQ,NB,NUM)
   VER (&LSAPPL,NAME)
 )FIELD
-  FIELD(LSEXEC) LEN(LGFLEN)
-  FIELD(LSCLIST) LEN(LGFLEN)
-  FIELD(LSPLIB) LEN(LGFLEN)
-  FIELD(LSMLIB) LEN(LGFLEN)
-  FIELD(LSSLIB) LEN(LGFLEN)
-  FIELD(LSTLIB) LEN(LGFLEN)
-  FIELD(LSLLIB) LEN(LGFLEN)
+  FIELD(LSEXEC) LEN(INFLEN)
+  FIELD(LSCLIST) LEN(INFLEN)
+  FIELD(LSPLIB) LEN(INFLEN)
+  FIELD(LSMLIB) LEN(INFLEN)
+  FIELD(LSSLIB) LEN(INFLEN)
+  FIELD(LSTLIB) LEN(INFLEN)
+  FIELD(LSLLIB) LEN(INFLEN)
 )END
