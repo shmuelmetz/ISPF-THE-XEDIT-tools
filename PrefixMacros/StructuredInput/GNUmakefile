@@ -28,8 +28,8 @@ SOFFICE   ?= soffice
 # CREDITED: the THE macros that carry the acknowledgements in
 # pfx-credits.txt: all of them, since the GML source reuses the THE
 # compatibility fixes made for PFXREXX and PFXHLASM.
-LANGS     := rexx hlasm gml dcfgml oorexx netrexx pli
-MACROS    := pfxrexx pfxhlasm pfxgmlw pfxgmlss pfxoorexx pfxnetrexx pfxpli
+LANGS     := rexx hlasm gml dcfgml oorexx netrexx pli ada
+MACROS    := pfxrexx pfxhlasm pfxgmlw pfxgmlss pfxoorexx pfxnetrexx pfxpli pfxada
 CREDITED  := $(MACROS)
 upper      = $(shell echo $(1) | tr a-z A-Z)
 # the XEDIT name: upper case, at most 8 characters (a CMS file name)

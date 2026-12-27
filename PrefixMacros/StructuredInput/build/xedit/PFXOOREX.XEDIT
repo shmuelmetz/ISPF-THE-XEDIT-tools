@@ -60,6 +60,8 @@ Continue_mode  = 'TRAILING'
 Continue_chars = ',-'
 Anchor_kw      = ''
 Anchor_cmds    = ''
+Nested_cmds    = 'WHEN 3 OTHERWISE 4'
+Dedent_cmds    = 'WHEN 3'
 Keyword_case   = 'ASIS'
 Margin_left    = 1
 Margin_right   = 0
@@ -275,14 +277,15 @@ select
    when wordpos(Op_old,Opens_IF) > 0 then
       Indent = Indent + Indent_IF
    when wordpos(Op_old,Opens_WHEN) > 0 then
-      /* indent anything but WHEN or OTHERWISE after a WHEN or OTHERWISE */
-      if ªabbrev(OTHERWISE,Command_name,4) & ,
-         ªabbrev(WHEN,     Command_name,3) then
+      /* a command that nests inside a WHEN-like clause (the language's
+         :nested.: WHEN and OTHERWISE in the Rexx family, WHEN and
+         OTHERS in Ada) is not indented again after one */
+      if Nested(Command_name) = 0 then
          Indent = Indent + Indent_WHEN
    when wordpos(Op_old,Opens_SELECT) > 0 then
       Indent = Indent + Indent_SELECT
    otherwise
-      if abbrev(WHEN,     Command_name,3) then
+      if Dedent(Command_name) then
          Indent = Indent - Indent_WHEN
    end
 /* A command anchored to an enclosing keyword line (NetRexx METHOD and
@@ -831,3 +834,24 @@ Error_msg:
    COMMAND EMSG arg(1)':' Count Op1 Op2 Op3
    COMMAND ':'Pline SET PENDING ERROR Text
    exit
+
+/* Nested: 1 if the command is one of the language's :nested. commands,
+   which sit at the level of a WHEN clause rather than inside it.
+   Dedent: 1 if it is one of its :dedent. commands, which fall back one
+   WHEN unit when the line above opens nothing. Both take the command's
+   own minimum abbreviation from the definition. */
+Nested: procedure expose Nested_cmds
+   parse arg Name
+   do i = 1 to words(Nested_cmds) by 2
+      if abbrev(word(Nested_cmds,i), Name, word(Nested_cmds,i+1)) then
+         return 1
+      end
+   return 0
+
+Dedent: procedure expose Dedent_cmds
+   parse arg Name
+   do i = 1 to words(Dedent_cmds) by 2
+      if abbrev(word(Dedent_cmds,i), Name, word(Dedent_cmds,i+1)) then
+         return 1
+      end
+   return 0

@@ -8,6 +8,7 @@ GMLs  = SCRIPT
 OOREXXs = CLS ORX REX
 NETREXXs = NRX
 PLIs  = PLI PL1
+ADAs  = ADA ADB ADS
 Ftype = translate(Ftype.1())
 select
    when wordpos(Ftype,HLAs) > 0 then do
@@ -207,6 +208,82 @@ select
                 'upc'                              ,
                 'when'   /* WHEN                */
       Macro_name = PFXPLI
+      end
+   when wordpos(Ftype,ADAs) > 0 then do
+      Pfx_ops = '..'                               ,
+                'cline'  /* alias of .. for THE */ ,
+                'acc'    /* ACCEPT              */ ,
+                'acce'   /* ACCEPT              */ ,
+                'accep'  /* ACCEPT              */ ,
+                'beg'    /* BEGIN               */ ,
+                'begi'   /* BEGIN               */ ,
+                'begin'  /* BEGIN               */ ,
+                'ca'     /* CASE                */ ,
+                'cas'    /* CASE                */ ,
+                'case'                             ,
+                'clc'    /* Column lower case   */ ,
+                'cl'     /* Column lower case   */ ,
+                'clo'    /* Column lower case   */ ,
+                'clow'   /* Column lower case   */ ,
+                'cuc'    /* Column upper case   */ ,
+                'cu'     /* Column upper case   */ ,
+                'cup'    /* Column upper case   */ ,
+                'cupp'   /* Column upper case   */ ,
+                'cuppe'  /* Column upper case   */ ,
+                'dec'    /* DECLARE             */ ,
+                'decl'   /* DECLARE             */ ,
+                'decla'  /* DECLARE             */ ,
+                'els'    /* ELSIF               */ ,
+                'elsi'   /* ELSIF               */ ,
+                'elsif'                            ,
+                'ent'    /* ENTRY               */ ,
+                'entr'   /* ENTRY               */ ,
+                'entry'                            ,
+                'exc'    /* EXCEPTION           */ ,
+                'exce'   /* EXCEPTION           */ ,
+                'excep'  /* EXCEPTION           */ ,
+                'exi'    /* EXIT WHEN           */ ,
+                'exit'                             ,
+                'for'                              ,
+                'fu'     /* FUNCTION            */ ,
+                'fun'    /* FUNCTION            */ ,
+                'func'   /* FUNCTION            */ ,
+                'funct'  /* FUNCTION            */ ,
+                'if'                               ,
+                'lo'     /* LOOP                */ ,
+                'loo'    /* LOOP                */ ,
+                'loop'                             ,
+                'loc'                              ,
+                'ot'     /* WHEN OTHERS         */ ,
+                'oth'    /* WHEN OTHERS         */ ,
+                'othe'   /* WHEN OTHERS         */ ,
+                'other'  /* WHEN OTHERS         */ ,
+                'pack'   /* PACKAGE             */ ,
+                'packa'  /* PACKAGE             */ ,
+                'proc'   /* PROCEDURE           */ ,
+                'proce'  /* PROCEDURE           */ ,
+                'prot'   /* PROTECTED           */ ,
+                'prote'  /* PROTECTED           */ ,
+                'rec'    /* record type         */ ,
+                'reco'   /* record type         */ ,
+                'recor'  /* record type         */ ,
+                'ret'    /* extended RETURN     */ ,
+                'retu'   /* extended RETURN     */ ,
+                'retur'  /* extended RETURN     */ ,
+                'ri'                               ,
+                'ric'                              ,
+                'sel'    /* SELECT (tasking)    */ ,
+                'sele'   /* SELECT (tasking)    */ ,
+                'selec'  /* SELECT (tasking)    */ ,
+                'tas'    /* TASK                */ ,
+                'task'                             ,
+                'upc'                              ,
+                'whe'    /* WHEN                */ ,
+                'when'   /* WHEN                */ ,
+                'whi'    /* WHILE               */ ,
+                'whil'   /* WHILE               */ ,
+                'while'
+      Macro_name = PFXADA
       end
    when wordpos(Ftype,GMLs) > 0 then do
       /* GML: the one synonym ":", the tag is the operand; DCF GML

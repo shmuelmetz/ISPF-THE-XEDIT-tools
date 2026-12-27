@@ -173,3 +173,23 @@
  | access-date = 2026-11-17
 }}
 ```
+
+### Ada
+
+```
+{{cite book
+ | title       = Ada Reference Manual, ISO/IEC 8652:2023(E)
+ | id          = ISO/IEC 8652:2023
+ | edition     = Ada 2022
+ | date        = 2023
+ | url         = http://www.ada-auth.org/standards/22rm/html/RM-TTL.html
+ | note        = Syntax of the constructs the Ada prefix macros insert:
+                 if, loop (including the parallel loop of Ada 2022 and
+                 the for ... of iterator of Ada 2012), case, block,
+                 subprogram, package, record type, task, protected
+                 object, entry, accept, the tasking select, exit and the
+                 extended return
+ | publisher   = [[International Organization for Standardization|ISO]]/[[International Electrotechnical Commission|IEC]]
+ | access-date = 2026-12-26
+}}
+```

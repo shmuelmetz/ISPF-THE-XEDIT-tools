@@ -5,7 +5,7 @@ control structures, with automatic adjustment of indentation level and
 cursor. Seymour J. Metz (H: Shmuel שמואל בן לייביש ולאה) wrote the
 XEDIT macros for REXX, assembler structured programming macros and GML
 at Logicon, under VM/SP HPO V6. Claude Opus 5.5 (Anthropic) wrote the
-ooRexx, NetRexx and PL/I macros, updated the assembler prefix macro for
+ooRexx, NetRexx, PL/I and Ada macros, updated the assembler prefix macro for
 the HLASM Toolkit structured programming macros, and extended the REXX
 and GML macros.
 
@@ -15,6 +15,7 @@ and GML macros.
 | `pfxoorexx.the` / `PFXOOREX XEDIT` | ooRexx |
 | `pfxnetrexx.the` / `PFXNETRE XEDIT` | NetRexx |
 | `pfxpli.the` / `PFXPLI XEDIT` | PL/I |
+| `pfxada.the` / `PFXADA XEDIT` | Ada (Ada 2022; the 2012 and 2022 forms are variants) |
 | `pfxhlasm.the` / `PFXHLASM XEDIT` | HLASM Toolkit structured macros |
 | `pfxgmlw.the` / `PFXGMLW XEDIT` | Waterloo GML |
 | `pfxgmlss.the` / `PFXGMLSS XEDIT` | DCF GML Starter Set |
@@ -38,7 +39,7 @@ as the operand (`:H1`). `Prefix.Macros.pdf` (also
 For THE, `PROFILE.THE` sets XEDIT compatibility and calls `pfx.the`,
 which issues the `SET PREFIX SYNONYM` commands for the file's type
 (ASM, HLASM; CMD, EXEC, REXX ...; SCRIPT; CLS, ORX, REX; NRX; PLI,
-PL1). For XEDIT, the comments at the top of each macro list the
+PL1; ADA, ADB, ADS). For XEDIT, the comments at the top of each macro list the
 commands for its profile.
 
 ## Package

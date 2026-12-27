@@ -2,7 +2,7 @@ StructuredInput regression-test inputs
 
 Sample source files for exercising the prefix macros, one per language:
 HLASM (test.asm), REXX (test.exec, test-end.exec), ooRexx (test.orx),
-NetRexx (test.nrx), PL/I (test.pli, test-end.pli).
+NetRexx (test.nrx), PL/I (test.pli, test-end.pli), Ada (test.adb).
 
 Where they were tested: in CRXTHE (THE with Regina) only, using
 test-profile.the, which loads CRXTHE's Regina defaults, then THE's XEDIT

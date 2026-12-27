@@ -398,6 +398,22 @@ exit status
       end
    out~append('Anchor_kw'~left(15)"= '"kw~translate"'")
    out~append('Anchor_cmds'~left(15)"= '"pairs~strip"'")
+   /* Nested_cmds and Dedent_cmds: the §nested and §dedent commands with
+    * each one's own minimum abbreviation, for the look-back. */
+   do entry over .array~of('NESTED', 'DEDENT')
+      pairs = ''
+      spec = def[entry]
+      if spec \== .nil then
+         do name over spec~space~makeArray(' ')
+            parse var name name '=' .
+            do cmd over def['CMDS']
+               if cmd['NAME'] == name~translate then
+                  pairs = pairs cmd['NAME'] cmd['MIN']
+               end
+            end
+      label = entry~left(1)entry~substr(2)~lower'_cmds'
+      out~append(label~left(15)"= '"pairs~strip"'")
+      end
    /* the options: keyword case (ASIS, LOWER, UPPER) and margins, with
       the group or prefix under which the user overrides them */
    kcase = def['CASE']
