@@ -1,4 +1,4 @@
-/* Developed with AI assistance from Claude Opus 5.5 (Anthropic) -- 16 Nov 2026 */
+/* Developed with LLM assistance from Claude Opus 5.5 (Anthropic) -- 16 Nov 2026 */
 /* pfxgen.rex
  *
  * Build the THE and XEDIT versions of the prefix macros from one common

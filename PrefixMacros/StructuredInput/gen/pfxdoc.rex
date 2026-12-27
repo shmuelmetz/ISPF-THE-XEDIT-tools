@@ -1,4 +1,4 @@
-/* Developed with AI assistance from Claude Opus 5.5 (Anthropic) -- 17 Nov 2026 */
+/* Developed with LLM assistance from Claude Opus 5.5 (Anthropic) -- 17 Nov 2026 */
 /* pfxdoc.rex
  *
  * Phase B of docs\prefix-macro-framework.md, first part: read a

@@ -1,4 +1,4 @@
-/* Developed with AI assistance from Claude (Anthropic) -- 16 Nov 2026 */
+/* Developed with LLM assistance from Claude (Anthropic) -- 16 Nov 2026 */
 /* stamp-pfx-credits.rex
  *
  * Puts the acknowledgements in a credits file into each THE prefix

@@ -1,4 +1,4 @@
-/* Phase B changes made with AI assistance from Claude Opus 5.5 (Anthropic) -- 16-18 Nov 2026 */
+/* Phase B changes made with LLM assistance from Claude Opus 5.5 (Anthropic) -- 16-18 Nov 2026 */
 /* PFXREXX XEDIT implements XEDIT prefix commands for structured input
    of REXX. The user should have profiles for the appropriate file
    types, e.g., EXEC, XEDIT, that issue the commands:

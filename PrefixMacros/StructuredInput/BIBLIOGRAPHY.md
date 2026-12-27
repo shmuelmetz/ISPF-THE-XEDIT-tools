@@ -2,7 +2,7 @@
 # Seymour J. Metz (H: Shmuel)
 # Location: ISPF-THE-XEDIT-tools repository, PrefixMacros\StructuredInput\
 # Last updated: 2026-11-17
-# Compiled with AI assistance from Claude Opus 5.5 (Anthropic)
+# Compiled with LLM assistance from Claude Opus 5.5 (Anthropic)
 #
 # WP:CS2 citations for the reference documents used for the language
 # definitions (lang\*.pfx) and the macro sources (src\*.src).

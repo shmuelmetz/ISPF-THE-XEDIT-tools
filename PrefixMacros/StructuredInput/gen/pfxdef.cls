@@ -1,4 +1,4 @@
-/* Developed with AI assistance from Claude Opus 5.5 (Anthropic) -- 17 Nov 2026 */
+/* Developed with LLM assistance from Claude Opus 5.5 (Anthropic) -- 17 Nov 2026 */
 /* pfxdef.cls -- shared by pfxgen.rex and pfxdoc.rex: read and check a
  * prefix-macro language definition (lang\<lang>.pfx).  See
  * pfxdoc.rex for the format.
