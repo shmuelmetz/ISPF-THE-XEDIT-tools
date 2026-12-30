@@ -51,12 +51,22 @@ for another: ISPF Edit for the PDF EDIT commands, XEDIT Commands and Macros
 Reference for XEDIT, and THE's reference manual for THE. Where a command looks
 the same in two of them it is still read in both.
 
-## Cited, with no local copy
 
-| What | Where it stands |
-|---|---|
-| GI13-5620-00 | cited in the documents; no copy on this machine |
-| SC31-5716-00 | cited in the documents; no copy on this machine |
+## Cited, online only
+
+No local copy, but the publisher serves them. `PrefixMacros\StructuredInput\BIBLIOGRAPHY.md`
+carries the full citations.
+
+| FORM | Title | URL |
+|---|---|---|
+| SC31-5716-00 | *Enterprise PL/I for z/OS 6.2 Language Reference* | <https://www.ibm.com/docs/en/SSY2V3_6.2/pdf/pl_i_zos_6_2_language_reference.pdf> |
+| GI13-5620-00 | *Enterprise PL/I for z/OS 6.2 Programming Guide* -- the MARGINS option | <https://www.ibm.com/docs/en/SSY2V3_6.2/pdf/pl_i_zos_6_2_programming_guide.pdf> |
+
+The bibliography notes, of the December 2025 second edition, that "the suffix
+of the second edition was not seen". The PDFs served at those URLs on
+30 December 2026 print **-00** on their own title pages, which is what the two
+rows above give; the library page's first-edition suffix and the served PDF's
+agree, so either the second edition kept the suffix or the PDF is the first.
 
 ## Adding to this file
 
