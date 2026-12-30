@@ -13,3 +13,5 @@ TSO LOGON customization is in
 [TSO-tools](https://github.com/shmuelmetz/TSO-tools).
 
 Each README says who wrote what. License: MIT.
+
+[MANUALS.md](MANUALS.md) lists the reference manuals this project is read against, each with its local path and a URL to fetch it from.
